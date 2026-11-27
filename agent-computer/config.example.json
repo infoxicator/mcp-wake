@@ -1,0 +1,17 @@
+{
+  "target": "grok",
+  "servers": {
+    "t3": {
+      "upstream": { "url": "https://YOUR-T3-ENVIRONMENT.t3coderelay.com/mcp" },
+      "upstreamBearerEnv": "T3_MCP_TOKEN"
+    },
+    "demo": {
+      "upstream": { "url": "https://event-feeds.idosalomon.workers.dev/mcp" }
+    }
+  },
+  "watches": [
+    { "server": "t3", "name": "overnight", "event": "thread.run_settled", "arguments": { "threadIds": ["YOUR_TEST_THREAD_ID"] } },
+    { "server": "demo", "name": "button", "event": "demo.button", "arguments": { "channel": "YOUR_PRIVATE_CHANNEL" } }
+  ],
+  "maxWakesPerHour": 6
+}

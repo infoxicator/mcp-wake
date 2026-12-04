@@ -1,5 +1,7 @@
 # MCP Events for Muse and Grok Bot
 
+> For the cloud-only Kody Relay wake path, see [Kody Wake Router](wake-router/README.md). The `agent-computer/` directory contains the legacy local-machine prototype described below.
+
 A Node process on the agent’s computer maintains MCP Events subscriptions while the agent is idle. When a matching event arrives, the process stores it on disk and sends a batch reference through Grok Bot’s webhook trigger or Muse’s verified email channel. The agent reads that batch on its computer. No model runs to discover events, renew a subscription, handle a heartbeat, or check an empty inbox.
 
 The prototype reuses AgentPolyfill’s Events client, watch manager, webhook verification, and local event store. Claude Code’s mod submits a prompt, and T3 Code sends input to a thread. These two adapters use the same upstream protocol with different ways to start work on the host. A Grok wake starts its owning routine. A Muse wake arrives as email and may need user confirmation. Neither route promises to resume a particular chat.
